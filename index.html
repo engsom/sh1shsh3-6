@@ -1,0 +1,843 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>مهندس الرياضيات</title>
+<link data-keep rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<style data-keep id="app-style">
+/* Layout concept: graph-paper drafting sheet; one centred column, a login sheet with a contact rail, then two work modes (explain / exam). */
+:root{
+  --bg:#f1f5fa;--surface:#ffffff;--surface2:#e8eef6;--ink:#0e1a2c;--muted:#4c5d75;--line:#c9d4e2;--grid:#dfe7f1;
+  --brand:#1b4fa0;--brand-ink:#ffffff;--brand-text:#1b4fa0;
+  --accent:#d4470c;--accent-ink:#ffffff;
+  --good:#17794a;--good-bg:#dcf2e5;--bad:#b82a2a;--bad-bg:#fbe2e2;--warn-bg:#fff0d6;
+  --wa:#1d9a4f;--tg:#1f93c9;--ig:#c2287a;--comm:#0f7f72;
+  --font-display:'Cairo','Segoe UI',Tahoma,sans-serif;
+  --font-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --font-math:'STIX Two Text','Times New Roman',serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1424;--surface:#13203a;--surface2:#1a2b49;--ink:#e7eef9;--muted:#9fb1cc;--line:#2b3f62;--grid:#14233c;
+    --brand:#2f6bd0;--brand-ink:#ffffff;--brand-text:#8db8ff;
+    --accent:#ff8a3d;--accent-ink:#1b0d02;
+    --good:#5fd391;--good-bg:#12382a;--bad:#ff8a8a;--bad-bg:#40191b;--warn-bg:#3a2f14;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1424;--surface:#13203a;--surface2:#1a2b49;--ink:#e7eef9;--muted:#9fb1cc;--line:#2b3f62;--grid:#14233c;
+  --brand:#2f6bd0;--brand-ink:#ffffff;--brand-text:#8db8ff;
+  --accent:#ff8a3d;--accent-ink:#1b0d02;
+  --good:#5fd391;--good-bg:#12382a;--bad:#ff8a8a;--bad-bg:#40191b;--warn-bg:#3a2f14;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:20px 48px;
+}
+.wrap{max-width:980px;margin:0 auto;display:grid;gap:18px}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:1.9rem;font-weight:800}
+h2{font-size:1.35rem;font-weight:800}
+h3{font-size:1.1rem;font-weight:800}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.m{font-family:var(--font-math);direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-size:1.08em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15em}
+.fr>.n{border-bottom:1.5px solid currentColor;padding:0 .22em .04em}
+.fr>.d{padding:.04em .22em 0}
+sup{font-size:.7em;line-height:0}
+
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;flex:none}
+.logo svg{width:30px;height:30px}
+.brand-name{font-family:var(--font-display);font-weight:800;font-size:1.5rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.tag{display:inline-block;background:var(--accent);color:var(--accent-ink);font-family:var(--font-display);font-weight:800;padding:2px 14px;border-radius:999px;font-size:.95rem}
+.sub{color:var(--muted)}
+.en{color:var(--muted);font-family:var(--font-math);direction:ltr;text-align:right}
+
+/* gate */
+.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.login{display:grid;gap:12px}
+.login label{font-weight:600}
+.pwrow{display:flex;gap:8px}
+.pwrow input{flex:1;min-width:0}
+input[type=text],input[type=password],input[type=tel]{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);min-height:46px}
+input:focus{border-color:var(--brand)}
+.err{color:var(--bad);font-weight:600}
+.ok{color:var(--good);font-weight:600}
+.btn{border:1.5px solid transparent;border-radius:10px;padding:10px 18px;min-height:46px;cursor:pointer;font-weight:600;font-family:var(--font-body)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.brand{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn:hover:not(:disabled){filter:brightness(1.06)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.contacts{display:grid;gap:10px}
+.ct{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);background:var(--surface);border-radius:12px;text-decoration:none;color:var(--ink);min-height:60px}
+.ct:hover{border-color:var(--brand)}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+.ico svg{width:24px;height:24px}
+.i-wa{background:var(--wa)}.i-tg{background:var(--tg)}.i-ig{background:linear-gradient(45deg,#e8913a,var(--ig) 60%,#7b3fc4)}.i-comm{background:var(--comm)}.i-ct{background:var(--brand)}
+.ct-t{display:grid;min-width:0}
+.ct-t strong{font-weight:600;line-height:1.4}
+.ct-t small{color:var(--muted);font-family:var(--font-math);direction:ltr;text-align:right}
+
+/* app */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;background:var(--surface2);padding:5px;border-radius:12px}
+.tab{border:0;background:transparent;padding:9px 20px;border-radius:9px;cursor:pointer;font-weight:600;min-height:44px}
+.tab[aria-selected="true"]{background:var(--brand);color:var(--brand-ink)}
+.lesson-head{display:grid;gap:6px;justify-items:start}
+.grade-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grade-line .gl{color:var(--muted)}
+.lead{max-width:65ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:300px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+th{background:var(--surface2);font-family:var(--font-display)}
+.rule{display:grid;gap:8px;padding-inline-start:0;list-style:none;margin:0;counter-reset:s}
+.rule li{display:flex;gap:10px;align-items:flex-start}
+.rule b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-family:var(--font-display)}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px;cursor:pointer;min-height:38px;font-family:var(--font-math);font-size:1.05rem}
+.fchip.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.eqline{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--surface2);border-radius:12px;padding:12px 14px}
+.eqbig{font-size:1.35rem;font-weight:500}
+.solver-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.steps{display:grid;gap:12px;min-width:0}
+.step{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sh{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--surface2);font-weight:600}
+.sh b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-family:var(--font-display);font-size:.9rem}
+.sb{padding:10px 12px;display:grid;gap:6px}
+.ln{direction:ltr;text-align:right;font-family:var(--font-math);font-size:1.15rem;unicode-bidi:isolate;overflow-x:auto}
+.qrow{display:grid;gap:2px}
+.qrow .qn{font-size:.9rem;color:var(--muted)}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap}
+.qbtn,.opt{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:44px;font-weight:500}
+.qbtn.on,.opt.on{border-color:var(--brand);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--brand)}
+.qbtn.ok{border-color:var(--good);background:var(--good-bg)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+figure{margin:0;display:grid;gap:6px;min-width:0}
+figcaption{color:var(--muted);font-size:.9rem;text-align:center}
+.circ-svg,.plot-svg{width:100%;height:auto;display:block;max-width:100%}
+.cc{fill:none;stroke:var(--line);stroke-width:2}
+.ax{stroke:var(--muted);stroke-width:1.2}
+.ray{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4}
+.sray{stroke:var(--brand-text);stroke-width:2.2}
+.dot{fill:var(--accent)}
+.arc{fill:none;stroke:var(--accent);stroke-width:2}
+.svt{fill:var(--ink);font-family:var(--font-math);font-size:13px;direction:ltr;unicode-bidi:isolate}
+.svt.mut{fill:var(--muted)}
+.svt.acc{fill:var(--accent);font-weight:600}
+.curve{fill:none;stroke:var(--brand-text);stroke-width:2.4}
+.trybox{border-top:2px dashed var(--line);padding-top:14px;display:grid;gap:10px;margin-top:6px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;min-height:52px;cursor:pointer;display:grid;place-items:center;padding:2px;min-width:0}
+.chip.on{border-color:var(--brand);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--brand)}
+.chip.right{border-color:var(--good);background:var(--good-bg);color:var(--ink)}
+.chip.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--ink)}
+.chip.miss{border-style:dashed;border-color:var(--good)}
+.chip:disabled,.opt:disabled{cursor:default;color:var(--ink)}
+.note{background:var(--warn-bg);border-radius:10px;padding:10px 12px}
+.msg{padding:10px 12px;border-radius:10px;font-weight:500}
+.msg.good{background:var(--good-bg);color:var(--ink)}
+.msg.bad{background:var(--bad-bg);color:var(--ink)}
+.yn{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+.yn .row{display:flex;gap:8px;flex-wrap:wrap}
+
+.q{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:16px;display:grid;gap:10px;min-width:0}
+.q.good{border-color:var(--good)}
+.q.bad{border-color:var(--bad)}
+.qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qno{background:var(--brand);color:var(--brand-ink);border-radius:8px;padding:0 10px;font-family:var(--font-display);font-weight:800}
+.qkind{color:var(--muted);font-size:.9rem}
+.qtext{font-size:1.08rem}
+.tf,.mc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{text-align:center}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.exlist{display:grid;gap:12px}
+.exhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0}
+.bigname{font-family:var(--font-display);font-size:1.5rem;font-weight:800;overflow-wrap:anywhere}
+.score{font-family:var(--font-display);font-size:2.6rem;font-weight:800;line-height:1}
+.result{display:grid;gap:12px}
+.field{display:grid;gap:6px}
+.teacher{border-color:var(--accent);border-style:dashed}
+.teacher .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+@media (max-width:760px){
+  h1{font-size:1.5rem}
+  .gate,.two,.solver-grid,.teacher .grid2{grid-template-columns:minmax(0,1fr)}
+  .card{padding:16px}
+  .chips{gap:5px}
+  .chip{min-height:48px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .shake{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+}
+</style>
+<div id="root" dir="rtl" lang="ar"></div>
+<script type="application/json" id="state">{"pwHash":null,"resultNum":"96569943365"}</script>
+<script id="app">
+(function(){
+'use strict';
+var DEFAULT_PW='1234';
+var root=document.getElementById('root');
+var CFG={pwHash:null,resultNum:'96569943365'};
+try{
+  var o=JSON.parse(document.getElementById('state').textContent);
+  if(o&&typeof o==='object'){
+    if(typeof o.pwHash==='string')CFG.pwHash=o.pwHash;
+    if(typeof o.resultNum==='string'&&/^\d{8,15}$/.test(o.resultNum))CFG.resultNum=o.resultNum;
+  }
+}catch(e){}
+document.documentElement.lang='ar';
+document.documentElement.dir='rtl';
+
+/* ---------- small helpers ---------- */
+const $=(s,r)=>(r||document).querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const M=x=>'<span class="m">'+x+'</span>';
+function h53(str){
+  let h1=0xdeadbeef,h2=0x41c6ce57;
+  for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);
+}
+function normPw(s){
+  return String(s).trim().replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776));
+}
+function checkPw(v){
+  const n=normPw(v);
+  return CFG.pwHash?h53('mr:'+n)===CFG.pwHash:n===DEFAULT_PW;
+}
+const tag=()=>CFG.pwHash||'default';
+
+/* ---------- math model ---------- */
+const FN=['sin','cos','tan','csc','sec','cot'];
+const BASE={sin:'sin',cos:'cos',tan:'tan',csc:'sin',sec:'cos',cot:'tan'};
+const ALPHA_M=[2,3,4];
+const SPEC={
+  sin:[['2','1'],['2','√2'],['2','√3']],
+  cos:[['2','√3'],['2','√2'],['2','1']],
+  tan:[['√3','1'],['1','1'],['1','√3']],
+  cot:[['1','√3'],['1','1'],['√3','1']],
+  csc:[['1','2'],['√2','2'],['√3','2']],
+  sec:[['√3','2'],['√2','2'],['1','2']]
+};
+const ABS={
+  sin:['1/2','√2/2','√3/2'],cos:['√3/2','√2/2','1/2'],tan:['1/√3','1','√3'],
+  cot:['√3','1','1/√3'],csc:['2','√2','2/√3'],sec:['2/√3','√2','2']
+};
+const rad=m=>m*Math.PI/12;
+const FNV={
+  sin:Math.sin,cos:Math.cos,
+  tan:x=>Math.sin(x)/Math.cos(x),
+  csc:x=>1/Math.sin(x),sec:x=>1/Math.cos(x),
+  cot:x=>Math.cos(x)/Math.sin(x)
+};
+function solveNum(f,v){
+  const out=[];
+  for(let m=0;m<24;m++){const r=FNV[f](rad(m));if(Number.isFinite(r)&&Math.abs(r-v)<1e-9)out.push(m);}
+  return out;
+}
+const numTxt=t=>t==='√2'?Math.SQRT2:t==='√3'?Math.sqrt(3):parseFloat(t);
+function fr(n,d){return '<span class="fr"><span class="n">'+n+'</span><span class="d">'+d+'</span></span>';}
+function val(t){
+  const s=t.charAt(0)==='−'?'−':'';
+  const r=s?t.slice(1):t;
+  const i=r.indexOf('/');
+  return s+(i>0?fr(r.slice(0,i),r.slice(i+1)):r);
+}
+function ang(m){
+  if(m===0)return '0';
+  const g=gcd(m,12),n=m/g,d=12/g;
+  const nn=(n===1?'':n)+'π';
+  return d===1?nn:fr(nn,d);
+}
+function angP(m){
+  if(m===0)return '0';
+  const g=gcd(m,12),n=m/g,d=12/g;
+  return (n===1?'':n)+'π'+(d===1?'':'/'+d);
+}
+const setH=ms=>'{ '+ms.map(ang).join(' , ')+' }';
+const quadOf=m=>m<6?1:m<12?2:m<18?3:4;
+const QN={1:'الأول',2:'الثاني',3:'الثالث',4:'الرابع'};
+function mkProblem(f,a,neg){
+  const sp=SPEC[f][a];
+  const absN=FNV[f](rad(ALPHA_M[a]));
+  const v=neg?-absN:absN;
+  return {f:f,a:a,neg:neg,coef:sp[0],B:sp[1],v:v,m:ALPHA_M[a],sols:solveNum(f,v)};
+}
+const key=p=>p.f+p.a+(p.neg?'n':'p');
+function eqTxt(p){return (p.coef==='1'?'':p.coef+' ')+p.f+'θ '+(p.neg?'+':'−')+' '+p.B+' = 0';}
+function needQuads(p){
+  const P={sin:[1,2],cos:[1,4],tan:[1,3]}[BASE[p.f]];
+  return p.neg?[1,2,3,4].filter(q=>P.indexOf(q)<0):P;
+}
+const solOf=(p,q)=>[p.m,12-p.m,12+p.m,24-p.m][q-1];
+function relLine(q,m){
+  const r=solOf({m:m},q),a=ang(m);
+  if(q===1)return 'θ = α = '+a;
+  if(q===2)return 'θ = π − α = π − '+a+' = '+ang(r);
+  if(q===3)return 'θ = π + α = π + '+a+' = '+ang(r);
+  return 'θ = 2π − α = 2π − '+a+' = '+ang(r);
+}
+function randProblem(filter,avoid,avoid2){
+  let p;
+  for(let i=0;i<40;i++){
+    const f=filter==='all'?pick(FN):filter;
+    p=mkProblem(f,Math.floor(Math.random()*3),Math.random()<0.5);
+    if(key(p)!==avoid&&key(p)!==avoid2)break;
+  }
+  return p;
+}
+const sameSet=(a,b)=>a.length===b.length&&a.every(x=>b.indexOf(x)>=0);
+const CAND=[0,2,3,4,6,8,9,10,12,14,15,16,18,20,21,22];
+function chipsHtml(ns,sel,locked,correct){
+  return '<div class="chips" role="group" aria-label="اختر زوايا الحل">'+CAND.map(m=>{
+    let cls='chip';const on=sel.indexOf(m)>=0;
+    if(on)cls+=' on';
+    if(correct){const c=correct.indexOf(m)>=0;if(c&&on)cls+=' right';else if(c)cls+=' miss';else if(on)cls+=' wrong';}
+    return '<button type="button" class="'+cls+'" data-act="chip" data-ns="'+ns+'" data-m="'+m+'"'+(locked?' disabled':'')+' aria-pressed="'+on+'"><span class="m">'+ang(m)+'</span></button>';
+  }).join('')+'</div>';
+}
+
+/* ---------- drawings ---------- */
+function circleSvg(p,step){
+  const cx=150,cy=150,R=100;
+  const X=(m,r)=>(cx+(r||R)*Math.cos(rad(m))).toFixed(1);
+  const Y=(m,r)=>(cy-(r||R)*Math.sin(rad(m))).toFixed(1);
+  let s='<svg viewBox="0 0 300 300" class="circ-svg" role="img" aria-label="الدائرة المثلثية">';
+  s+='<line class="ax" x1="14" y1="'+cy+'" x2="286" y2="'+cy+'"/><line class="ax" x1="'+cx+'" y1="14" x2="'+cx+'" y2="286"/>';
+  s+='<circle class="cc" cx="'+cx+'" cy="'+cy+'" r="'+R+'"/>';
+  s+='<text class="svt mut" x="'+(cx+R+10)+'" y="'+(cy+16)+'" text-anchor="middle">0</text>';
+  s+='<text class="svt mut" x="'+(cx-R-10)+'" y="'+(cy+16)+'" text-anchor="middle">π</text>';
+  s+='<text class="svt mut" x="'+(cx+14)+'" y="'+(cy-R-8)+'" text-anchor="middle">π/2</text>';
+  s+='<text class="svt mut" x="'+(cx+20)+'" y="'+(cy+R+16)+'" text-anchor="middle">3π/2</text>';
+  [[1,60,-56],[2,-60,-56],[3,-60,60],[4,60,60]].forEach(a=>{
+    s+='<text class="svt mut" x="'+(cx+a[1])+'" y="'+(cy+a[2])+'" text-anchor="middle" opacity=".6">'+['','I','II','III','IV'][a[0]]+'</text>';
+  });
+  if(step>=2){
+    s+='<line class="ray" x1="'+cx+'" y1="'+cy+'" x2="'+X(p.m)+'" y2="'+Y(p.m)+'"/>';
+    s+='<path class="arc" d="M '+(cx+30)+' '+cy+' A 30 30 0 0 0 '+X(p.m,30)+' '+Y(p.m,30)+'"/>';
+    s+='<text class="svt acc" x="'+X(p.m/2,46)+'" y="'+(parseFloat(Y(p.m/2,46))+4)+'" text-anchor="middle">α</text>';
+  }
+  if(step>=4){
+    p.sols.forEach(m=>{
+      s+='<line class="sray" x1="'+cx+'" y1="'+cy+'" x2="'+X(m)+'" y2="'+Y(m)+'"/>';
+      s+='<circle class="dot" cx="'+X(m)+'" cy="'+Y(m)+'" r="5"/>';
+      s+='<text class="svt acc" x="'+X(m,124)+'" y="'+(parseFloat(Y(m,124))+4)+'" text-anchor="middle">'+angP(m)+'</text>';
+    });
+  }
+  return s+'</svg>';
+}
+function plotSvg(p){
+  if(p.f!=='sin'&&p.f!=='cos')return '';
+  const cn=numTxt(p.coef),bn=numTxt(p.B),k=p.neg?bn:-bn;
+  const W=520,H=230,x0=34,x1=500,y0=H/2,ys=26;
+  const px=x=>x0+(x1-x0)*x/(2*Math.PI);
+  let d='';
+  for(let i=0;i<=160;i++){
+    const x=2*Math.PI*i/160,y=cn*FNV[p.f](x)+k;
+    d+=(i?'L':'M')+px(x).toFixed(1)+' '+(y0-y*ys).toFixed(1);
+  }
+  let s='<svg viewBox="0 0 '+W+' '+H+'" class="plot-svg" role="img" aria-label="منحنى الدالة ومحور السينات">';
+  s+='<line class="ax" x1="14" y1="'+y0+'" x2="'+(W-8)+'" y2="'+y0+'"/>';
+  s+='<path class="curve" d="'+d+'"/>';
+  [[0,'0'],[6,'π/2'],[12,'π'],[18,'3π/2'],[24,'2π']].forEach(t=>{
+    s+='<text class="svt mut" x="'+px(rad(t[0])).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+t[1]+'</text>';
+  });
+  p.sols.forEach(m=>{
+    const x=px(rad(m)).toFixed(1);
+    s+='<circle class="dot" cx="'+x+'" cy="'+y0+'" r="5"/>';
+    s+='<text class="svt acc" x="'+x+'" y="'+(y0-11)+'" text-anchor="middle">'+angP(m)+'</text>';
+  });
+  return s+'</svg>';
+}
+
+/* ---------- state ---------- */
+const S={unlocked:false,tab:'explain',teacher:false};
+try{S.unlocked=sessionStorage.getItem('mr-unlock')===tag();}catch(e){}
+const V={filter:'all',p:null,step:1,sel:[],quadOk:false,tries:0,msg:'',tp:null,tsel:[],tdone:false,tmsg:'',tok:false};
+let YN=[];
+const EX={phase:'intro',name:'',qs:[],ans:[],done:false,warn:false};
+
+function newTry(){
+  V.tp=randProblem(V.filter,key(V.p),key(V.p));
+  V.tsel=[];V.tdone=false;V.tmsg='';V.tok=false;
+}
+function newSolve(){
+  const last=V.p?key(V.p):'';
+  V.p=randProblem(V.filter,last,last);
+  V.step=1;V.sel=[];V.quadOk=false;V.tries=0;V.msg='';
+  newTry();
+}
+
+/* ---------- templates ---------- */
+const ICO={
+  wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.2 3.3 6.5 6.5 6.5l1.2-1.4-2.1-1.1-.9.9c-.9-.4-1.9-1.4-2.3-2.3l.9-.9-1.1-2.1z" fill="currentColor" stroke="none"/></svg>',
+  tg:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.6 2.7 10.9c-.9.3-.9 1.2 0 1.5l4.6 1.5 1.8 5.5c.2.6.9.8 1.4.4l2.6-2.2 4.4 3.3c.6.4 1.4.1 1.6-.6L23 5c.2-1-.6-1.8-1.5-1.4zM9.2 13.4l9.1-6.6-7 7.8-.3 2.7z"/></svg>',
+  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+  comm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="9.5" r="2.2"/><circle cx="19" cy="9.5" r="2.2"/><path d="M6.5 19v-1.5A3.5 3.5 0 0 1 10 14h4a3.5 3.5 0 0 1 3.5 3.5V19"/></svg>',
+  ct:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></svg>'
+};
+const LOGO='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 16h26" opacity=".5"/><path d="M3 16c3-9 6-9 9 0s6 9 9 0 5-7 8-4"/></svg>';
+function brandHtml(){return '<div class="brand"><span class="logo">'+LOGO+'</span><span class="brand-name">مهندس الرياضيات</span></div>';}
+function ctHtml(cls,ico,href,title,small){
+  return '<a class="ct" href="'+href+'" target="_blank" rel="noopener noreferrer"><span class="ico '+cls+'">'+ico+'</span><span class="ct-t"><strong>'+title+'</strong>'+(small?'<small>'+small+'</small>':'')+'</span></a>';
+}
+function teacherHtml(){
+  if(!S.teacher)return '';
+  return '<section class="card teacher" id="teacher"><h2>خيارات المعلم</h2>'+
+    '<p class="sub">تظهر هذه اللوحة لك أنت فقط. بعد الحفظ يحتاج كل طالب إلى كلمة السر الجديدة، حتى لو كان داخل الصفحة.</p>'+
+    '<div class="grid2" style="margin-top:12px">'+
+    '<div class="field"><label for="tpw">كلمة السر الجديدة للطلاب</label><input id="tpw" type="text" dir="ltr" autocomplete="off" placeholder="اتركها فارغة للإبقاء على الحالية"></div>'+
+    '<div class="field"><label for="tnum">رقم واتساب المعلم لاستقبال النتائج</label><input id="tnum" type="tel" dir="ltr" inputmode="numeric" value="'+esc(CFG.resultNum)+'"><small class="sub">بالصيغة الدولية بدون + (مثال: 96569943365)</small></div></div>'+
+    '<div class="actions"><button type="button" class="btn brand" data-act="saveCfg">حفظ الإعدادات</button></div>'+
+    '<p id="tmsg" role="status" style="margin-top:8px"></p></section>';
+}
+function gateHtml(){
+  return '<div class="wrap">'+brandHtml()+
+  '<div class="gate"><section class="card login">'+
+    '<div><span class="tag">الصف العاشر</span></div>'+
+    '<h1>حل المعادلات المثلثية</h1><p class="sub">بند <bdi dir="ltr">3-6</bdi> · الوحدة الثالثة</p>'+
+    '<label for="pw">اكتب كلمة السر للدخول</label>'+
+    '<div class="pwrow"><input id="pw" type="password" autocomplete="off" dir="ltr"><button type="button" class="btn ghost" data-act="togglepw" aria-label="إظهار كلمة السر">إظهار</button></div>'+
+    '<p id="pwerr" class="err" role="alert" hidden>كلمة السر غير صحيحة. اطلبها من المعلم.</p>'+
+    '<button type="button" class="btn primary" data-act="login">دخول</button>'+
+  '</section>'+
+  '<nav class="contacts" aria-label="روابط التواصل">'+
+    ctHtml('i-wa',ICO.wa,'https://wa.me/96569943365','للاستفسارات اضغط هنا','+96569943365')+
+    ctHtml('i-tg',ICO.tg,'https://t.me/+pjyOcLAg1NY3ZTRk','الانضمام إلى التليجرام لمزيد من الملفات','')+
+    ctHtml('i-ig',ICO.ig,'https://www.instagram.com/seddd.ra?avpt=MWhodWRzcWlseTE5cQ%3D%3D&amp;utm_source=qr','للمزيد من الاختبارات انضم إنستجرام','')+
+    ctHtml('i-comm',ICO.comm,'https://chat.whatsapp.com/EvF5xxo70IkLfv2zuS9FWO','الانضمام إلى مجتمع الواتساب','')+
+    ctHtml('i-ct',ICO.ct,'https://wa.me/201023083227','اضغط هنا للتواصل','')+
+  '</nav></div>'+teacherHtml()+'</div>';
+}
+function summaryHtml(){
+  return '<section class="card"><h2>فكرة الدرس</h2>'+
+  '<p class="lead" style="margin-top:8px">حل المعادلة المثلثية هندسيًا هو إيجاد نقاط تقاطع منحنى الدالة مع محور السينات. وجبريًا هو إيجاد قيم '+M('θ')+' التي تحقق المعادلة. نحل المعادلات على الصورة '+M('sinθ = a')+' ، '+M('cosθ = a')+' ، '+M('tanθ = a')+' في الفترة '+M('[0 , 2π)')+'.</p>'+
+  '<ol class="rule" style="margin-top:12px">'+
+  '<li><b>1</b><span>نوجد زاوية الإسناد '+M('α')+' من '+M('sinα = |a|')+' (أو '+M('cosα = |a|')+' ، '+M('tanα = |a|')+').</span></li>'+
+  '<li><b>2</b><span>نحدد الربع الذي تقع فيه '+M('θ')+' من إشارة الدالة.</span></li>'+
+  '<li><b>3</b><span>نوجد '+M('θ')+' من العلاقة بينها وبين '+M('α')+' في ذلك الربع.</span></li></ol>'+
+  '<div class="two" style="margin-top:14px"><div class="tbl"><table><caption class="sub" style="padding-bottom:6px">إشارة الدوال في الأرباع</caption><thead><tr><th>الربع</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody>'+
+  '<tr><td>الأول</td><td>+</td><td>+</td><td>+</td></tr><tr><td>الثاني</td><td>+</td><td>−</td><td>−</td></tr><tr><td>الثالث</td><td>−</td><td>−</td><td>+</td></tr><tr><td>الرابع</td><td>−</td><td>+</td><td>−</td></tr></tbody></table></div>'+
+  '<div class="tbl"><table><caption class="sub" style="padding-bottom:6px">العلاقة بين θ و α</caption><thead><tr><th>الربع</th><th>θ</th></tr></thead><tbody>'+
+  '<tr><td>الأول</td><td class="m">α</td></tr><tr><td>الثاني</td><td class="m">π − α</td></tr><tr><td>الثالث</td><td class="m">π + α</td></tr><tr><td>الرابع</td><td class="m">2π − α</td></tr></tbody></table></div></div>'+
+  '<p class="note" style="margin-top:12px">تذكر: اضبط الآلة الحاسبة على نظام الراديان (radian) عند حل المعادلات المثلثية.</p></section>';
+}
+function appHtml(){
+  return '<div class="wrap">'+
+  '<div class="topbar">'+brandHtml()+
+    '<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-act="tab" data-t="explain" aria-selected="'+(S.tab==='explain')+'">شرح تفاعلي</button>'+
+    '<button type="button" class="tab" role="tab" data-act="tab" data-t="exam" aria-selected="'+(S.tab==='exam')+'">الاختبار</button></div>'+
+    '<button type="button" class="btn ghost" data-act="logout">خروج</button></div>'+
+  '<header class="lesson-head"><div class="grade-line"><span class="gl">الصف:</span><span class="tag">العاشر</span></div>'+
+    '<h1>بند <bdi dir="ltr">3-6</bdi> حل المعادلات المثلثية</h1><p class="en">Solving Trigonometric Equation</p></header>'+
+  '<div id="view-explain" class="wrap" style="gap:18px"'+(S.tab==='explain'?'':' hidden')+'>'+summaryHtml()+
+    '<section class="card" id="solver"></section>'+
+    '<section class="card" id="ynbox"></section></div>'+
+  '<div id="view-exam"'+(S.tab==='exam'?'':' hidden')+'><div id="exam"></div></div>'+
+  teacherHtml()+'</div>';
+}
+
+/* ---------- solver ---------- */
+function solverHtml(){
+  const p=V.p,base=BASE[p.f],neg=p.neg,cf=p.coef==='1'?'':p.coef+' ';
+  const sg=neg?'−':'',cmp=neg?'< 0':'> 0';
+  const absF=val(ABS[p.f][p.a]),absB=val(ABS[base][p.a]);
+  const need=needQuads(p);
+  let h='<h2>شرح تفاعلي</h2><p class="sub" style="margin:4px 0 12px">حل خطوة بخطوة. اضغط «مسألة جديدة» لتتغير الأرقام.</p>';
+  h+='<div class="filters" role="group" aria-label="نوع الدالة">'+['all'].concat(FN).map(f=>'<button type="button" class="fchip'+(V.filter===f?' on':'')+'" data-act="filter" data-f="'+f+'">'+(f==='all'?'الكل':f)+'</button>').join('')+'</div>';
+  h+='<p class="eqline" style="margin:12px 0"><span>أوجد مجموعة حل المعادلة:</span><span class="eqbig m">'+eqTxt(p)+'</span><span>حيث '+M('θ ∈ [0 , 2π)')+'</span></p>';
+  let st='';
+  st+='<div class="step"><div class="sh"><b>1</b><span>نضع المعادلة على الصورة '+M(p.f+'θ = a')+'</span></div><div class="sb">'+
+    '<div class="ln">'+cf+p.f+'θ '+(neg?'+':'−')+' '+p.B+' = 0</div>'+
+    '<div class="ln">'+cf+p.f+'θ = '+sg+p.B+'</div>'+
+    '<div class="ln">'+p.f+'θ = '+sg+absF+' '+cmp+'</div>'+
+    (base!==p.f?'<div class="ln">∴ '+base+'θ = '+sg+absB+' '+cmp+'</div>':'')+'</div></div>';
+  if(V.step>=2){
+    st+='<div class="step"><div class="sh"><b>2</b><span>نفرض أن '+M('α')+' هي زاوية الإسناد للزاوية '+M('θ')+'</span></div><div class="sb">'+
+      '<div class="ln">'+base+'α = |'+sg+absB+'| = '+absB+'</div>'+
+      '<div class="ln">α = '+base+'<sup>−1</sup>('+absB+') = '+ang(p.m)+'</div></div></div>';
+  }
+  if(V.step>=3){
+    st+='<div class="step"><div class="sh"><b>3</b><span>نحدد الربع من إشارة '+M(base+'θ')+'</span></div><div class="sb">'+
+      '<div class="ln">∵ '+base+'θ '+cmp+'</div>'+
+      '<p>اختر الربعين اللذين تقع فيهما '+M('θ')+':</p><div class="qbtns">'+
+      [1,2,3,4].map(q=>'<button type="button" class="qbtn'+(V.sel.indexOf(q)>=0?' on':'')+(V.quadOk&&need.indexOf(q)>=0?' ok':'')+'" data-act="quad" data-q="'+q+'"'+(V.quadOk?' disabled':'')+'>الربع '+QN[q]+'</button>').join('')+'</div>'+
+      (V.msg?'<p class="msg bad" role="status">'+V.msg+'</p>':'')+
+      (V.tries>=2&&!V.quadOk?'<div><button type="button" class="btn ghost" data-act="quadShow">أظهر الإجابة</button></div>':'')+
+      (V.quadOk?'<p class="ok">∴ '+M('θ')+' تقع في الربع '+QN[need[0]]+' أو الربع '+QN[need[1]]+'</p>':'')+'</div></div>';
+  }
+  if(V.step>=4){
+    st+='<div class="step"><div class="sh"><b>4</b><span>نوجد قيمة '+M('θ')+' من العلاقة مع '+M('α')+'</span></div><div class="sb">'+
+      need.map(q=>'<div class="qrow"><span class="qn">الربع '+QN[q]+'</span><span class="ln">'+relLine(q,p.m)+'</span></div>').join('')+
+      '<div class="ln" style="font-weight:600">S.S. = '+setH(p.sols)+'</div></div></div>';
+  }
+  let fig='<figure>'+circleSvg(p,V.step)+'<figcaption>الدائرة المثلثية</figcaption></figure>';
+  h+='<div class="solver-grid"><div class="steps">'+st+'<div class="actions">'+
+    (V.step<4?'<button type="button" class="btn primary" data-act="next"'+(V.step===3&&!V.quadOk?' disabled':'')+'>'+(V.step===3?'اعرض الحل':'الخطوة التالية')+'</button>':'')+
+    '<button type="button" class="btn ghost" data-act="newsolve">مسألة جديدة بأرقام مختلفة</button></div></div><div>'+fig+'</div></div>';
+  if(V.step>=4){
+    const pl=plotSvg(p);
+    if(pl){
+      const kk=p.neg?'+':'−';
+      h+='<figure style="margin-top:14px">'+pl+'<figcaption>هندسيًا: المنحنى '+M('y = '+cf+p.f+'θ '+kk+' '+p.B)+' يقطع محور السينات عند نقاط الحل</figcaption></figure>';
+    }
+    const t=V.tp;
+    h+='<div class="trybox"><h3>تحقق من فهمك</h3><p>أوجد مجموعة حل المعادلة '+M('<span class="eqbig">'+eqTxt(t)+'</span>')+' حيث '+M('θ ∈ [0 , 2π)')+' ثم اختر زوايا الحل:</p>'+
+      chipsHtml('try',V.tsel,V.tdone,V.tdone?t.sols:null)+
+      (V.tmsg?'<p class="msg '+(V.tok?'good':'bad')+'" role="status">'+V.tmsg+'</p>':'')+
+      '<div class="actions">'+(V.tdone?'<button type="button" class="btn primary" data-act="tryNew">مسألة أخرى</button>':'<button type="button" class="btn brand" data-act="tryCheck"'+(V.tsel.length?'':' disabled')+'>تحقق</button>')+'</div></div>';
+  }
+  return h;
+}
+function drawSolver(){const el=$('#solver');if(el)el.innerHTML=solverHtml();}
+
+/* ---------- yes / no ---------- */
+function genYN(){
+  const a=[];
+  const f1=pick(['sin','cos']);
+  const v1=pick(['3/2','5/4','2','−3','−√3','−7/4','√5/2']);
+  a.push({f:f1,t:v1,ok:false,why:'قيمة '+f1+'θ تقع دائمًا بين −1 و 1، وهذه القيمة خارج هذا المدى.'});
+  const f2=pick(['sec','csc']);
+  const v2=pick(['1/2','−3/4','0.8','−0.3','0.5']);
+  a.push({f:f2,t:v2,ok:false,why:'القيمة المطلقة لـ '+f2+'θ لا تقل عن 1، وهذه القيمة أصغر من 1.'});
+  const c=pick([['sin','1/2'],['cos','−√3/2'],['sec','2'],['csc','−√2'],['tan','5'],['cot','−7'],['cos','0']]);
+  a.push({f:c[0],t:c[1],ok:true,why:(c[0]==='tan'||c[0]==='cot')?c[0]+'θ تأخذ أي قيمة حقيقية.':(c[0]==='sec'||c[0]==='csc')?'القيمة المطلقة أكبر من أو تساوي 1 فيوجد حل.':'القيمة بين −1 و 1 فيوجد حل.'});
+  YN=shuffle(a).map(x=>{x.ans=null;return x;});
+}
+function ynHtml(){
+  let h='<h2>هل يمكن إيجاد حل؟</h2><p class="sub" style="margin:4px 0 12px">قبل أن تحل، تأكد أن للمعادلة حلًا أصلًا.</p><div style="display:grid;gap:10px">';
+  YN.forEach((it,i)=>{
+    const done=it.ans!==null,right=done&&it.ans===it.ok;
+    h+='<div class="yn"><p>هل يمكن إيجاد حل للمعادلة '+M(it.f+'θ = '+val(it.t))+' ؟</p><div class="row">'+
+      '<button type="button" class="opt'+(done&&it.ans===true?' on':'')+'" data-act="yn" data-i="'+i+'" data-v="1"'+(done?' disabled':'')+'>نعم، لها حل</button>'+
+      '<button type="button" class="opt'+(done&&it.ans===false?' on':'')+'" data-act="yn" data-i="'+i+'" data-v="0"'+(done?' disabled':'')+'>لا، لا يوجد حل</button></div>'+
+      (done?'<p class="msg '+(right?'good':'bad')+'">'+(right?'إجابة صحيحة. ':'ليست صحيحة. ')+it.why+'</p>':'')+'</div>';
+  });
+  return h+'</div><div class="actions" style="margin-top:12px"><button type="button" class="btn ghost" data-act="ynNew">غيّر الأرقام</button></div>';
+}
+function drawYN(){const el=$('#ynbox');if(el)el.innerHTML=ynHtml();}
+
+/* ---------- exam ---------- */
+const RANGE={1:'0 ≤ θ < '+fr('π','2'),2:fr('π','2')+' ≤ θ < π',3:'π ≤ θ < '+fr('3π','2'),4:fr('3π','2')+' ≤ θ < 2π'};
+function freshProblem(used,fns){
+  let p;
+  for(let i=0;i<60;i++){
+    p=mkProblem(pick(fns),Math.floor(Math.random()*3),Math.random()<0.5);
+    if(used.indexOf(key(p))<0)break;
+  }
+  used.push(key(p));
+  return p;
+}
+function qTfEmpty(){
+  const yes=Math.random()<0.5,f=pick(['sin','cos']);
+  const t=pick(yes?['√3','2','3/2','−5/4','−√5','7/4']:['√2/2','−1/2','√3/2','1/3','−3/4','1']);
+  return {kind:'tf',tag:'صح أم خطأ',text:'إذا كانت '+M(f+' x = '+val(t))+' فإن حل المعادلة يساوي '+M('∅'),correct:yes,
+    why:yes?'قيمة '+f+' x لا تزيد على 1 ولا تقل عن −1، فلا يوجد حل.':'القيمة بين −1 و 1 فيوجد حل للمعادلة.'};
+}
+function qTfValue(){
+  const f=pick(['sin','cos','tan']),a=Math.floor(Math.random()*3),truth=Math.random()<0.5;
+  const a2=truth?a:(a+1+Math.floor(Math.random()*2))%3;
+  return {kind:'tf',tag:'صح أم خطأ',text:'إذا كان '+M('x = '+ang(ALPHA_M[a]))+' فإن '+M(f+' x = '+val(ABS[f][a2])),correct:truth,
+    why:M(f+'('+ang(ALPHA_M[a])+') = '+val(ABS[f][a]))};
+}
+function qDeg(used){
+  const p=freshProblem(used,FN),m=pick(p.sols),q=quadOf(m);
+  const degs=shuffle([p.m,12-p.m,12+p.m,24-p.m].map(x=>x*15));
+  return {kind:'mcq',tag:'اختيار من متعدد',text:'إذا كانت '+M(RANGE[q])+' ، وكانت '+M(eqTxt(p))+' فإن قياس الزاوية '+M('θ')+' بالقياس الستيني تساوي:',
+    opts:degs.map(d=>M(d+'°')),correct:degs.indexOf(m*15),why:'الزاوية '+M('θ = '+ang(m))+' أي '+M((m*15)+'°')};
+}
+function qSolve(p,tagTxt){
+  return {kind:'chips',tag:tagTxt||'أوجد مجموعة الحل',text:'أوجد مجموعة حل المعادلة '+M(eqTxt(p))+' حيث '+M('θ ∈ [0 , 2π)')+' ثم اختر كل زوايا الحل:',correct:p.sols,why:M('S.S. = '+setH(p.sols))};
+}
+const QUAD=[
+  {c:[2,-3,1],r:[0.5,1]},{c:[2,-1,-1],r:[1,-0.5]},{c:[2,1,-1],r:[0.5,-1]},{c:[2,3,1],r:[-0.5,-1]},{c:[2,-1,0],r:[0,0.5]},
+  {c:[4,0,-3],r:[Math.sqrt(3)/2,-Math.sqrt(3)/2]},{c:[4,0,-1],r:[0.5,-0.5]},{c:[2,0,-1],r:[Math.SQRT1_2,-Math.SQRT1_2]}
+];
+function quadTxt(c,f){
+  let s=(c[0]===1?'':c[0]+' ')+f+'<sup>2</sup>θ';
+  if(c[1])s+=(c[1]>0?' + ':' − ')+(Math.abs(c[1])===1?'':Math.abs(c[1])+' ')+f+'θ';
+  if(c[2])s+=(c[2]>0?' + ':' − ')+Math.abs(c[2]);
+  return s+' = 0';
+}
+function unionSols(roots){
+  let r=[];
+  roots.forEach(x=>{solveNum(x[0],x[1]).forEach(m=>{if(r.indexOf(m)<0)r.push(m);});});
+  return r.sort((a,b)=>a-b);
+}
+function qHotsQuad(){
+  const it=pick(QUAD),f=pick(['sin','cos']);
+  const sols=unionSols(it.r.map(v=>[f,v]));
+  return {kind:'chips',tag:'مهارات تفكير عليا',text:'أوجد مجموعة حل المعادلة '+M(quadTxt(it.c,f))+' حيث '+M('θ ∈ [0 , 2π)')+' ثم اختر كل زوايا الحل:',correct:sols,why:M('S.S. = '+setH(sols))};
+}
+function qHotsProd(){
+  let txt,roots;
+  if(Math.random()<0.5){
+    const A=pick(['1','√2','√3']),B=pick(['1','√2','√3']),sa=Math.random()<0.5,sb=Math.random()<0.5;
+    const sw=Math.random()<0.5,f1=sw?'cos':'sin',f2=sw?'sin':'cos';
+    txt='(2 '+f1+'θ '+(sa?'+':'−')+' '+A+')(2 '+f2+'θ '+(sb?'+':'−')+' '+B+') = 0';
+    roots=[[f1,(sa?-1:1)*numTxt(A)/2],[f2,(sb?-1:1)*numTxt(B)/2]];
+  }else if(Math.random()<0.5){
+    txt='2 sinθ cosθ − cosθ = 0';roots=[['cos',0],['sin',0.5]];
+  }else{
+    txt='2 sinθ cosθ − sinθ = 0';roots=[['sin',0],['cos',0.5]];
+  }
+  const sols=unionSols(roots);
+  return {kind:'chips',tag:'مهارات تفكير عليا',text:'أوجد مجموعة حل المعادلة '+M(txt)+' حيث '+M('θ ∈ [0 , 2π)')+' ثم اختر كل زوايا الحل:',correct:sols,why:M('S.S. = '+setH(sols))};
+}
+function genExam(){
+  const used=[];
+  EX.qs=[qTfEmpty(),qTfValue(),qDeg(used),qDeg(used),
+    qSolve(freshProblem(used,['sin','cos'])),qSolve(freshProblem(used,['tan','cot'])),
+    qSolve(freshProblem(used,['csc','sec'])),qSolve(freshProblem(used,FN)),
+    qHotsQuad(),qHotsProd()];
+  EX.ans=EX.qs.map(()=>undefined);
+  EX.done=false;EX.warn=false;
+}
+const answered=i=>{const q=EX.qs[i],a=EX.ans[i];return q.kind==='chips'?(a&&a.length>0):a!==undefined;};
+function isRight(i){
+  const q=EX.qs[i],a=EX.ans[i];
+  if(q.kind==='chips')return !!a&&sameSet(a,q.correct);
+  return a===q.correct;
+}
+const score=()=>EX.qs.reduce((s,q,i)=>s+(isRight(i)?1:0),0);
+const nAnswered=()=>EX.qs.reduce((s,q,i)=>s+(answered(i)?1:0),0);
+function qHtml(i){
+  const q=EX.qs[i],a=EX.ans[i],done=EX.done,ok=done&&isRight(i);
+  let b='';
+  if(q.kind==='tf'){
+    b='<div class="tf">'+[true,false].map(v=>'<button type="button" class="opt'+(a===v?' on':'')+(done&&q.correct===v?' right':'')+(done&&a===v&&q.correct!==v?' wrong':'')+'" data-act="ans" data-i="'+i+'" data-v="'+(v?1:0)+'"'+(done?' disabled':'')+'>'+(v?'(a) صحيحة':'(b) خاطئة')+'</button>').join('')+'</div>';
+  }else if(q.kind==='mcq'){
+    b='<div class="mc">'+q.opts.map((o,k)=>'<button type="button" class="opt'+(a===k?' on':'')+(done&&q.correct===k?' right':'')+(done&&a===k&&q.correct!==k?' wrong':'')+'" data-act="ans" data-i="'+i+'" data-v="'+k+'"'+(done?' disabled':'')+'>('+'abcd'.charAt(k)+') '+o+'</button>').join('')+'</div>';
+  }else{
+    b=chipsHtml('q'+i,a||[],done,done?q.correct:null);
+  }
+  const fb=done?'<p class="msg '+(ok?'good':'bad')+'">'+(ok?'إجابة صحيحة. ':'الإجابة الصحيحة: ')+(ok?'':q.why)+'</p>':'';
+  return '<article class="q'+(done?(ok?' good':' bad'):'')+'" id="q-'+i+'"><div class="qh"><span class="qno">س'+(i+1)+'</span><span class="qkind">'+q.tag+'</span></div><p class="qtext">'+q.text+'</p>'+b+fb+'</article>';
+}
+function waHref(){
+  const msg=['نتيجة اختبار موقع مهندس الرياضيات','الصف: العاشر','البند: 3-6 حل المعادلات المثلثية','اسم الطالب: '+EX.name,'الدرجة: '+score()+' من '+EX.qs.length].join('\n');
+  return 'https://wa.me/'+CFG.resultNum+'?text='+encodeURIComponent(msg);
+}
+function examHtml(){
+  if(EX.phase==='intro'){
+    return '<section class="card" style="display:grid;gap:12px"><h2>الاختبار</h2>'+
+      '<p class="lead">10 أسئلة من أفكار الدرس. الأرقام تتغير في كل مرة تبدأ فيها. لا يمكنك البدء قبل كتابة اسمك.</p>'+
+      '<div class="field"><label for="stname">اسم الطالب</label><input id="stname" type="text" autocomplete="name" value="'+esc(EX.name)+'"></div>'+
+      '<p id="nameerr" class="err" role="alert" hidden>اكتب اسمك بالكامل قبل المتابعة.</p>'+
+      '<div class="actions"><button type="button" class="btn primary" data-act="exName">متابعة</button></div></section>';
+  }
+  if(EX.phase==='confirm'){
+    return '<section class="card" style="display:grid;gap:12px"><h2>تأكيد الاسم</h2><p class="bigname">'+esc(EX.name)+'</p>'+
+      '<p>سيصل هذا الاسم إلى المعلم مع نتيجتك. هل الاسم مكتوب بشكل صحيح؟</p>'+
+      '<div class="actions"><button type="button" class="btn primary" data-act="exConfirm">نعم، ابدأ الاختبار</button><button type="button" class="btn ghost" data-act="exEdit">تعديل الاسم</button></div></section>';
+  }
+  let h='';
+  if(EX.done){
+    const sc=score(),n=EX.qs.length,msg=sc>=9?'ممتاز':sc>=7?'جيد جدًا':sc>=5?'جيد':'راجع الشرح التفاعلي ثم أعد المحاولة';
+    h+='<section class="card result"><h2>نتيجتك</h2><p class="bigname">'+esc(EX.name)+'</p><p class="score">'+sc+' <span class="sub" style="font-size:1.2rem">من '+n+'</span></p><p>'+msg+'</p>'+
+      '<div class="actions"><a class="btn primary" href="'+waHref()+'" target="_blank" rel="noopener noreferrer">إرسال النتيجة للمعلم عبر واتساب</a><button type="button" class="btn ghost" data-act="exNew">اختبار جديد</button></div>'+
+      '<p class="sub">يفتح واتساب برسالة جاهزة تحمل اسمك ودرجتك. اضغط إرسال هناك لتصل النتيجة للمعلم.</p></section>';
+  }else{
+    h+='<section class="card"><div class="exhead"><strong>الطالب: <span id="exnm">'+esc(EX.name)+'</span></strong><span id="exprog"></span></div><div class="bar" style="margin-top:10px"><i id="exbar"></i></div></section>';
+  }
+  h+='<div class="exlist" style="margin-top:14px">'+EX.qs.map((q,i)=>qHtml(i)).join('')+'</div>';
+  if(!EX.done){
+    h+='<section class="card" style="margin-top:14px;display:grid;gap:10px"><p id="exwarn" class="err" role="alert" hidden></p><div class="actions"><button type="button" class="btn primary" data-act="exFinish">إنهاء الاختبار</button></div></section>';
+  }
+  return h;
+}
+function updateProg(){
+  const n=nAnswered(),t=EX.qs.length;
+  const p=$('#exprog'),b=$('#exbar');
+  if(p)p.textContent='تمت الإجابة عن '+n+' من '+t;
+  if(b)b.style.width=(100*n/t)+'%';
+  const w=$('#exwarn');if(w)w.hidden=true;
+  EX.warn=false;
+}
+function drawExam(){
+  const el=$('#exam');if(!el)return;
+  el.innerHTML=examHtml();
+  if(EX.phase==='run'&&!EX.done)updateProg();
+}
+function redrawQ(i){
+  const el=$('#q-'+i);
+  if(el)el.outerHTML=qHtml(i);
+  updateProg();
+}
+
+/* ---------- render ---------- */
+function render(){
+  root.innerHTML=S.unlocked?appHtml():gateHtml();
+  if(S.unlocked){drawSolver();drawYN();drawExam();}
+}
+
+/* ---------- teacher save ---------- */
+async function saveCfg(){
+  const msg=$('#tmsg');
+  const say=(t,bad)=>{if(msg){msg.textContent=t;msg.className=bad?'err':'ok';}};
+  const pw=normPw(($('#tpw')||{}).value||'');
+  const num=String(($('#tnum')||{}).value||'').replace(/\D/g,'').replace(/^00/,'');
+  if(pw&&pw.length<3){say('كلمة السر يجب ألا تقل عن 3 خانات.',true);return;}
+  if(!/^\d{8,15}$/.test(num)){say('رقم واتساب غير صحيح. اكتبه بالصيغة الدولية بدون +.',true);return;}
+  const next={pwHash:pw?h53('mr:'+pw):CFG.pwHash,resultNum:num};
+  let art=null;
+  try{art=await window.claude.use('artifact');}catch(e){}
+  if(!art){say('الحفظ غير متاح في هذا العرض. افتح الصفحة من حسابك كمالك.',true);return;}
+  const keep=Array.prototype.map.call(document.querySelectorAll('[data-keep]'),e=>e.outerHTML).join('');
+  const code=document.getElementById('app').outerHTML;
+  const st=JSON.stringify(next).replace(/</g,'\\u003c');
+  const hs=document.head&&document.head.querySelector('style');
+  const html='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+(hs?hs.textContent:'')+'</style></head><body>'+
+    '<meta name="claude:viewport-fit-sides" content="cover"><title>مهندس الرياضيات</title>'+keep+
+    '<div id="root" dir="rtl" lang="ar"></div><script type="application/json" id="state">'+st+'<\/script>'+code+'</body></html>';
+  say('جاري الحفظ...',false);
+  try{
+    await art.publish(html);
+    CFG=next;
+    say('تم الحفظ. تتحدث الصفحة الآن.',false);
+  }catch(e){
+    const c=e&&e.code;
+    if(c==='conflict')say('نُشرت نسخة أحدث قبل حفظك، وتتحدث الصفحة الآن. أعد المحاولة بعد التحديث.',true);
+    else if(c==='not_writer'||c==='not_granted')say('لا تملك صلاحية تعديل هذه الصفحة. افتحها من حساب المالك.',true);
+    else say('تعذر الحفظ الآن. حاول مرة أخرى بعد قليل.',true);
+  }
+}
+
+/* ---------- events ---------- */
+function toggleChip(ns,m,arr){
+  const i=arr.indexOf(m);
+  if(i>=0)arr.splice(i,1);else arr.push(m);
+  arr.sort((a,b)=>a-b);
+}
+root.addEventListener('click',function(e){
+  const b=e.target.closest('[data-act]');
+  if(!b||b.disabled)return;
+  const act=b.getAttribute('data-act');
+  switch(act){
+    case 'login':{
+      const v=($('#pw')||{}).value||'';
+      if(checkPw(v)){
+        S.unlocked=true;
+        try{sessionStorage.setItem('mr-unlock',tag());}catch(x){}
+        if(!V.p){newSolve();genYN();}
+        render();
+      }else{
+        const er=$('#pwerr');if(er){er.hidden=false;}
+        const c=$('.login');if(c){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}
+      }
+      break;}
+    case 'togglepw':{
+      const i=$('#pw');if(i){const show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'إخفاء':'إظهار';}
+      break;}
+    case 'logout':
+      S.unlocked=false;try{sessionStorage.removeItem('mr-unlock');}catch(x){}
+      render();break;
+    case 'tab':
+      S.tab=b.getAttribute('data-t');
+      document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.getAttribute('data-t')===S.tab)));
+      $('#view-explain').hidden=S.tab!=='explain';$('#view-exam').hidden=S.tab!=='exam';
+      break;
+    case 'filter':V.filter=b.getAttribute('data-f');newSolve();drawSolver();break;
+    case 'next':if(V.step<4&&!(V.step===3&&!V.quadOk)){V.step++;drawSolver();}break;
+    case 'newsolve':newSolve();drawSolver();break;
+    case 'quad':{
+      if(V.quadOk)break;
+      const q=parseInt(b.getAttribute('data-q'),10),i=V.sel.indexOf(q);
+      if(i>=0)V.sel.splice(i,1);else{if(V.sel.length>=2)V.sel.shift();V.sel.push(q);}
+      V.sel.sort();V.msg='';
+      if(V.sel.length===2){
+        const need=needQuads(V.p).slice().sort();
+        if(V.sel[0]===need[0]&&V.sel[1]===need[1]){V.quadOk=true;}
+        else{V.tries++;V.msg='ليست صحيحة. راجع جدول إشارات الدوال في الأرباع ثم حاول مرة أخرى.';}
+      }
+      drawSolver();break;}
+    case 'quadShow':V.sel=needQuads(V.p).slice().sort();V.quadOk=true;V.msg='';drawSolver();break;
+    case 'tryCheck':{
+      const t=V.tp;V.tdone=true;V.tok=sameSet(V.tsel,t.sols);
+      V.tmsg=V.tok?'أحسنت! الحل: '+M('S.S. = '+setH(t.sols)):'الحل الصحيح: '+M('S.S. = '+setH(t.sols))+' . زاوية الإسناد '+M('α = '+ang(t.m));
+      drawSolver();break;}
+    case 'tryNew':newTry();drawSolver();break;
+    case 'chip':{
+      const ns=b.getAttribute('data-ns'),m=parseInt(b.getAttribute('data-m'),10);
+      if(ns==='try'){if(V.tdone)break;toggleChip(ns,m,V.tsel);drawSolver();}
+      else{
+        const i=parseInt(ns.slice(1),10);
+        if(EX.done||EX.phase!=='run')break;
+        EX.ans[i]=EX.ans[i]||[];toggleChip(ns,m,EX.ans[i]);redrawQ(i);
+      }
+      break;}
+    case 'yn':{
+      const i=parseInt(b.getAttribute('data-i'),10);
+      YN[i].ans=b.getAttribute('data-v')==='1';drawYN();break;}
+    case 'ynNew':genYN();drawYN();break;
+    case 'exName':{
+      const v=(($('#stname')||{}).value||'').trim();
+      if(v.length<3){const er=$('#nameerr');if(er)er.hidden=false;break;}
+      EX.name=v;EX.phase='confirm';drawExam();break;}
+    case 'exEdit':EX.phase='intro';drawExam();break;
+    case 'exConfirm':genExam();EX.phase='run';drawExam();break;
+    case 'ans':{
+      if(EX.done)break;
+      const i=parseInt(b.getAttribute('data-i'),10),q=EX.qs[i],v=parseInt(b.getAttribute('data-v'),10);
+      EX.ans[i]=q.kind==='tf'?v===1:v;redrawQ(i);break;}
+    case 'exFinish':{
+      const left=EX.qs.length-nAnswered();
+      if(left>0&&!EX.warn){
+        EX.warn=true;const w=$('#exwarn');
+        if(w){w.hidden=false;w.textContent='لم تجب عن '+left+' من الأسئلة. اضغط «إنهاء الاختبار» مرة ثانية لتسليمه كما هو.';}
+        break;}
+      EX.done=true;drawExam();
+      const v=$('#view-exam');if(v&&v.scrollIntoView)v.scrollIntoView({block:'start'});
+      break;}
+    case 'exNew':
+      EX.phase='intro';EX.done=false;EX.warn=false;drawExam();break;
+    case 'saveCfg':saveCfg();break;
+  }
+});
+root.addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;
+  if(e.target&&e.target.id==='pw'){e.preventDefault();const b=$('[data-act="login"]');if(b)b.click();}
+  if(e.target&&e.target.id==='stname'){e.preventDefault();const b=$('[data-act="exName"]');if(b)b.click();}
+});
+
+/* ---------- start ---------- */
+newSolve();genYN();
+render();
+(async function(){
+  try{
+    const u=await window.claude.use('user');
+    if(u&&(await u.canEdit())){S.teacher=true;
+      const keepPw=$('#pw')?$('#pw').value:'';
+      render();
+      if(keepPw&&$('#pw'))$('#pw').value=keepPw;
+    }
+  }catch(e){}
+})();
+/*EXPORT*/
+})();
+</script>
+
+</body></html>
